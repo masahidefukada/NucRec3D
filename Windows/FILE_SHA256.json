@@ -1,0 +1,18 @@
+{
+  "ALGORITHM.json": "f9f1b7d4937472a406da223f357669c84edf0ece1343fc0e4021d2404025af4b",
+  "NucRec3D_NucSeg_ver2_6_1_Windows.ijm": "888cb7e7daa1efe1700e62a37a7ce614b3403d0b2eafd5a2ed47124a04867a92",
+  "README.md": "9f47f0a4b19b4d7fe36cf781463dd9999d1b94339de6daf8c1a0e9bb658701c9",
+  "README_日本語.md": "f3e549b2b114eac092328881202e9464d4e2d019a6548c1dbff44f46071a3a5c",
+  "THIRD_PARTY/SCIKIT_IMAGE_LICENSE.txt": "611d3207504dcb4a808df209d2e7c9b4f2e89fe690f84735c0d548160966b527",
+  "THIRD_PARTY/SCIPY_LICENSE.txt": "221e59f5e910fd7f94e44f0dac77436a11338c285c6346232e4a850a50da0e94",
+  "support/Detector_D01.ijm": "80e516db2d02646d288ac7c70a054dafd7ed0b1d11a54e4f40b18749f4351454",
+  "support/Detector_L01.ijm": "61a77961cc8eaaf6b92aa0ca48e57ee264e3bc7682aca0504533ccd70555ad80",
+  "support/native_bridge.js": "573ae0e3bb58cf239a825ec33c03602aac8cd9a4e3273d387e8d92cdf0df5651",
+  "support/normalize.js": "11b49da7db406dc873fe9db076ea973fe32b10c3413676544bf78805807c48bc",
+  "support/pipeline.js": "3082b8628039fcbfa5d5263ab4f7cdebfbd4c6d6928908973ed180b326d0cf0f",
+  "support/sl3d-boundary.jar": "62e44fc7f83cbabc5877606030198371e037a036d6615eb3b2239a949ffe8ace",
+  "support/sl3d-object.jar": "6d3d3bce0989f0d729b27f46507d614d2c33f3c973e9b2352219976e0d39da43",
+  "support/sl3d-v2.jar": "87fc552d6213081539e8356fa8481d599497de93c735e46be7f00eb5d911f353",
+  "support/sl3d-v261.jar": "5dba5b2b547cbcbfb73c61ccdb7fffb3de6a38a59feee50d75d6333139244f76",
+  "配布版の実行手順_日本語.md": "5374ba5baa05ff1fd870f4b91cbc26cf7e8a01d7909ae0f7aaa8565caeeba0a1"
+}

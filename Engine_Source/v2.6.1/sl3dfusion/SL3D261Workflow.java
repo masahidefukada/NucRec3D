@@ -1,0 +1,9 @@
+package sl3dfusion;
+import java.nio.file.*;
+/** Full frozen post-detection pipeline. Importing old labels is for reuse/verification; fresh detectors run in Fiji launchers. */
+public final class SL3D261Workflow {
+ public static String run(String raw,String inputs,String output,String fixed)throws Exception{
+  if(!fixed.equals("fixed"))throw new IllegalArgumentException("Frozen conditions only");String[] args=inputs.split("\t",-1);if(args.length!=3)throw new IllegalArgumentException("Expected old, raw low labels, normalized image");Path root=Paths.get(output);if(Files.exists(root)){try(java.util.stream.Stream<Path> list=Files.list(root)){if(list.findAny().isPresent())throw new IllegalArgumentException("New empty workflow folder required");}}Files.createDirectories(root);String volume=root.resolve("volume").toString();SL3DVolume.run(args[1],args[2],volume,"fixed");SL3DMultiscale.writeText(Paths.get(volume,"SL3D_Settings.txt"),"Input="+raw+"\nNucleus_channel=C1\n");String boundary=root.resolve("boundary").toString();SL3DBoundaryReduced.run(raw,volume+"/SL3D_Labels.tif",boundary,"fixed");String joint=root.resolve("joint").toString();SL3DJoint.run(args[0],boundary+"/SL3D_Labels.tif",joint,"fixed");SL3DMultiscale.writeText(Paths.get(joint,"SL3D_Settings.txt"),"Macro_version=2.6.1\nAlgorithm=C65_T_joint_anchor\nInput="+raw+"\nNucleus_channel=C1\nXY_border_policy=Keep\nZ_border_policy=Keep\nGT_used=false\nRuntime=Fiji_JVM_post_detection\n");SL3DMultiscale.writeText(root.resolve("COMPLETE.txt"),"SL3D v2.6.1 full reconstruction, boundary, C65 and T complete\n");return joint;
+ }
+ public static void main(String[] args)throws Exception{if(args.length!=5)throw new IllegalArgumentException("raw old low normalized output");System.out.println(run(args[0],args[1]+"\t"+args[2]+"\t"+args[3],args[4],"fixed"));}
+}
