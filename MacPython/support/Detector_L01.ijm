@@ -1,5 +1,5 @@
 // Slice-wise nuclear detection, physical-scale preprocessing, and 3D linking.
-// Called by the SL3D launcher; use the launcher to process an image.
+// Called by the NucRec3D launcher; use the launcher to process an image.
 var nrZoom="unknown", nrAcquisitionBits=0, nrAcquisitionMax=0;
 var nrBitsMode="Auto per CZI", nrManualBits=0, nrBitsEvidence="", nrBitsSelection="", nrOpticsEvidence="";
 var nrCalibrationWarning="";
@@ -11,8 +11,8 @@ var nrLocalNormEnabled=true, nrLocalBlockUm=16.8688928704, nrLocalGamma=0.7;
 var nrArgs=split(getArgument(),"\t");
 if(nrArgs.length!=4)exit("Internal detector requires package, input, output root, normalized input.");
 var nrPackageRoot=nrArgs[0];
-if(!File.exists(nrPackageRoot+"support/sl3d-v2.jar"))nrPackageRoot=getDirectory("Select SL3D_v2 platform folder containing support");
-if(!File.exists(nrPackageRoot+"support/sl3d-v2.jar"))exit("SL3D_v2 support folder is missing.");
+if(!File.exists(nrPackageRoot+"support/sl3d-v2.jar"))nrPackageRoot=getDirectory("Select NucRec3D platform folder containing support");
+if(!File.exists(nrPackageRoot+"support/sl3d-v2.jar"))exit("NucRec3D support folder is missing.");
 
 function windowTitleExists(title) {
     list = getList("window.titles");
@@ -669,7 +669,7 @@ function processFile(dir,file) {
             }
         }
 
-        sl3dTable="SL3D_Nuclei"; Table.create(sl3dTable); sl3dRow=0;
+        sl3dTable="NucRec3D_Nuclei"; Table.create(sl3dTable); sl3dRow=0;
         sl3dVoxelVolume=pw*ph*pd; if(sl3dVoxelVolume<=0) sl3dVoxelVolume=pw*ph;
         for(sl3dIdx=0;sl3dIdx<nucCount;sl3dIdx++) if(nucValid[sl3dIdx]) {
             sl3dID=newNucID[sl3dIdx+1];
@@ -691,7 +691,7 @@ function processFile(dir,file) {
             Table.set("Touches_Z_Border",sl3dRow,(touchesTop[sl3dIdx]||touchesBottom[sl3dIdx]),sl3dTable);
             Table.set("QC",sl3dRow,nucArrQCFlag[sl3dIdx],sl3dTable); sl3dRow++;
         }
-        Table.save(fileOutDir+"SL3D_Nuclei.csv"); run("Close");
+        Table.save(fileOutDir+"SL3D_Nuclei.csv"); selectWindow(sl3dTable); run("Close");
         
         call("java.lang.System.setProperty","sl3dv2.root",nrPackageRoot);
         call("java.lang.System.setProperty","sl3dv2.nativeLabelID",""+nucQuantMaskID);

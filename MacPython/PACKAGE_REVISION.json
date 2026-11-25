@@ -1,0 +1,11 @@
+{
+  "algorithm_version": "2.6.1",
+  "package_revision": "2026-11-25",
+  "changes": [
+    "NucRec3D detector table title and support-folder prompts",
+    "Explicitly select detector measurement table before closing"
+  ],
+  "segmentation_parameters_changed": false,
+  "segmentation_engine_binaries_changed": false,
+  "legacy_output_filenames_retained": true
+}

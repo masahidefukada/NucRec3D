@@ -7,3 +7,6 @@
 結果はResults/、中間段階は.sl3d/。v2.6.1対応段階はvolume、boundary、joint、C65を追跡できます。移植の数値照合は上位verificationを参照。Windows実機では未検証です。実機で通常実行とTIFF/CSV保存が完了することを確認するまで、配布完成とは扱いません。
 
 標準ラベル保存は直接TIFFエンコーダへ変更し、過去のNative TIFF export failed経路を置換しました。検出器の条件は未変更です。この保存修正のWindows動作は実機で確認が必要です。
+
+## 配布物更新 2026-11-25
+検出中の計測表タイトルとsupport選択画面をNucRec3Dに統一しました。Windows版にはWindows実機で検証したTIFF保存互換性修正を含みます。解析エンジン・モデル設定・従来の出力ファイル名は変更していません。

@@ -14,7 +14,7 @@ function nrNativeCall(root,className,methodName,types,args) {
   }
   return c.getMethod(methodName,parameterTypes).invoke(null,values);
  }catch(error){
-  IJ.log('SL3D native helper error: '+error);
+  IJ.log('NucRec3D native helper error: '+error);
   if(error.javaException)error.javaException.printStackTrace();
   throw error;
  }finally{loader.close();}
