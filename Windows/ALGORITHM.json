@@ -1,5 +1,5 @@
 {
-  "version": "2.6.1",
+  "version": "2.6.3",
   "candidate": "C65_T_joint_anchor",
   "reconstruction": {
     "detector": "unchanged pretrained2D StarDist; saved full coarse-grid low-threshold masks",

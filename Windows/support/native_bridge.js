@@ -32,7 +32,7 @@ function nrNativeSave(root,image,folder) {
  var Files=java.nio.file.Files,Paths=java.nio.file.Paths,IJ=Packages.ij.IJ;
  var target=Paths.get(String(folder)),tmp=null;
  function txt(path){return String(new java.lang.String(Files.readAllBytes(path),'UTF-8'));}
- function counts(s){var lines=String(s).trim().split(/\r?\n/),head=lines[0].split(','),id=head.indexOf('Nucleus_ID'),vox=head.indexOf('Voxel_Count'),out={};if(id<0||vox<0)throw new Error('Missing nuclear ID/voxel count columns');for(var j=1;j<lines.length;j++){if(!lines[j])continue;var row=lines[j].split(',');out[String(Number(row[id]))]=Number(row[vox]);}return out;}
+ function counts(s){var lines=String(s).trim().split(/\r?\n/),head=lines[0].replace(/^\uFEFF/,'').split(','),id=head.indexOf('Nucleus_ID'),vox=head.indexOf('Voxel_Count'),out={};if(id<0||vox<0)throw new Error('Missing nuclear ID/voxel count columns. CSV header: '+lines[0]);for(var j=1;j<lines.length;j++){if(!lines[j])continue;var row=lines[j].split(',');out[String(Number(row[id]))]=Number(row[vox]);}return out;}
  try {
   if(image===null)throw new Error('Quantified label image is unavailable before TIFF export');
   Files.createDirectories(target);tmp=Files.createTempDirectory('nucrec3d_export_');

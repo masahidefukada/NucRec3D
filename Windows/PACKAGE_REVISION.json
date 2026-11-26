@@ -1,12 +1,7 @@
 {
-  "algorithm_version": "2.6.1",
-  "package_revision": "2026-11-25",
-  "changes": [
-    "NucRec3D detector table title and support-folder prompts",
-    "Explicitly select detector measurement table before closing",
-    "Windows TIFF export uses the previously Windows-validated local-staging/NIO compatibility repair"
-  ],
-  "segmentation_parameters_changed": false,
-  "segmentation_engine_binaries_changed": false,
-  "legacy_output_filenames_retained": true
+  "version": "2.6.3",
+  "revision": "20261127-final",
+  "platform": "Windows",
+  "validation": "segmentation method unchanged; output equivalence verified",
+  "status": "final"
 }

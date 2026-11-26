@@ -97,7 +97,7 @@ run("Select None");
 run("Remove Overlay");
 if (isOpen("ROI Manager")) { selectWindow("ROI Manager"); run("Close"); }
 
-setBatchMode(false);
+setBatchMode(true);
 run("Options...", "iterations=1 count=1 black edm=8-bit");
 macroDirForDialog=nrPackageRoot;lastDataDirForDialog=nrPackageRoot;
 isBatch=false;suffix=".tif";inputFile=nrArgs[1];inputDir=File.getParent(inputFile)+File.separator;
@@ -220,7 +220,7 @@ function processFile(dir,file) {
         preLinkMinSliceAreaPx = sdPreLinkMinSliceAreaUm2 / (pw * ph);
         if (preLinkMinSliceAreaPx < 1) preLinkMinSliceAreaPx = 1;
 
-        setBatchMode(false);
+        setBatchMode(true);
         for (z = 1; z <= slices; z++) {
             
             if(nrLocalNormEnabled)selectWindow("Nuc_Detection_LocalNorm");else selectWindow("Nuc_Raw");
@@ -364,7 +364,7 @@ function processFile(dir,file) {
             }
         }
         resetMinAndMax();
-        setBatchMode(false);
+        setBatchMode(true);
         nucMapID = getImageID();
 
         if (saveNucQC) {
@@ -450,7 +450,7 @@ function processFile(dir,file) {
                 }
             }
         }
-        setBatchMode(false);
+        setBatchMode(true);
 
         totalMergedCandidateCount = 0;
         excludedMergedCandidateCount = 0;
@@ -593,7 +593,7 @@ function processFile(dir,file) {
             }
         }
         resetMinAndMax();
-        setBatchMode(false);
+        setBatchMode(true);
         if (save3DMapTiff) saveAs("Tiff", fileOutDir + "Map_Nuclei_3D_Analyzed_" + file + ".tif");
         nucMapID = getImageID();
         if (save3DLabelQC) {
@@ -691,7 +691,7 @@ function processFile(dir,file) {
             Table.set("Touches_Z_Border",sl3dRow,(touchesTop[sl3dIdx]||touchesBottom[sl3dIdx]),sl3dTable);
             Table.set("QC",sl3dRow,nucArrQCFlag[sl3dIdx],sl3dTable); sl3dRow++;
         }
-        Table.save(fileOutDir+"SL3D_Nuclei.csv"); selectWindow(sl3dTable); run("Close");
+        Table.save(fileOutDir+"SL3D_Nuclei.csv",sl3dTable); selectWindow(sl3dTable); run("Close");
         
         call("java.lang.System.setProperty","sl3dv2.root",nrPackageRoot);
         call("java.lang.System.setProperty","sl3dv2.nativeLabelID",""+nucQuantMaskID);
@@ -701,7 +701,7 @@ function processFile(dir,file) {
         saveSL3DMaxOutputs(getImageIDByTitle("Nuc_Raw"),nucQuantMaskID,fileOutDir);
         File.saveString("SL3D_COMPLETE\nMacro_version=2.3.1\nNuclei="+sl3dRow+"\nPrimary_labels=SL3D_Labels.tif\nOverlay=SL3D_MaxProjection_Overlay.png\nLabel_projection=SL3D_Labels_MaxProjection.png\nNapari_labels=SL3D_Napari_Labels.tif\nNapari_scale=SL3D_Napari_Display.json\n",fileOutDir+"COMPLETE.txt");
         
-        appendBatchStatus(file,"OK","SL3D nucleus segmentation complete",sl3dRow,0,fileOutDir);
+        appendBatchStatus(file,"OK","NucRec3D nucleus segmentation complete",sl3dRow,0,fileOutDir);
         run("Close All");
         return;
 

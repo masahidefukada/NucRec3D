@@ -1,0 +1,1 @@
+The Java 8 preview utility is compiled against Fiji jars. It is used only for optional progress display and QC snapshot saving. It does not modify segmentation inputs, labels or measurements. Its historical package namespace v262 is retained for compatibility.

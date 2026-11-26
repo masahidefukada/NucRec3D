@@ -1,0 +1,11 @@
+cff-version: 1.2.0
+message: "Please cite the NucRec3D manuscript and the archived software release when available."
+title: "NucRec3D"
+version: "2.6.3"
+authors:
+  - family-names: Fukada
+    given-names: Masahide
+  - family-names: Masuda
+    given-names: Akio
+repository-code: "https://github.com/masahidefukada/NucRec3D"
+license: MIT

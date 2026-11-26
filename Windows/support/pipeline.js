@@ -1,4 +1,10 @@
-// Execute the NucRec3D v2.6.1 analysis and validate completed steps before reuse.
+function nrStagePreview(engineRoot,path,stage,kind){
+ var S=java.lang.System;if(String(S.getProperty('nucrec3d.batch.preview','false'))!='true'&&String(S.getProperty('nucrec3d.batch.preview.save','false'))!='true')return;
+ var file=new java.io.File(String(engineRoot),'support/nucrec3d-preview.jar'),key='nucrec3d.preview.loader.'+file.getCanonicalPath()+'.'+file.lastModified(),loader=S.getProperties().get(key);
+ if(loader==null){var urls=java.lang.reflect.Array.newInstance(java.lang.Class.forName('java.net.URL'),1);urls[0]=file.toURI().toURL();loader=new java.net.URLClassLoader(urls,Packages.ij.IJ.getClassLoader());S.getProperties().put(key,loader);}
+ var types=java.lang.reflect.Array.newInstance(java.lang.Class.forName('java.lang.Class'),4),args=java.lang.reflect.Array.newInstance(java.lang.Class.forName('java.lang.Object'),4),values=[path,stage,kind,S.getProperty('nucrec3d.batch.preview.folder')];for(var k=0;k<4;k++){types[k]=java.lang.Class.forName('java.lang.String');args[k]=new java.lang.String(String(values[k]));}loader.loadClass('org.nucrec3d.preview.v262.ProgressPreview').getMethod('showStage',types).invoke(null,args);
+}
+// Execute the NucRec3D v2.6.3 analysis and validate completed steps before reuse.
 // All orchestration, cache validation, fusion, decision and export execute inside Fiji.
 // Native StarDist/CSBDeep detection and all other processing execute inside Fiji.
 function sl3dAnalysisRun(root,input,work,fine,coarse) {
@@ -41,6 +47,7 @@ function sl3dAnalysisRun(root,input,work,fine,coarse) {
  var started=S.nanoTime(),timings={};
  // Metadata-only reader validates the input without allocating the raw volume.
  var reader=new Packages.loci.formats.ImageReader();try{reader.setId(input);if(reader.getSeriesCount()!==1||reader.getSizeC()!==1||reader.getSizeT()!==1||reader.getSizeZ()<2||reader.isRGB())fail('This version requires one series, one nuclear channel, one timepoint, and a Z stack. Export the nuclear channel first.');}finally{reader.close();}
+ nrStagePreview(root,input,'Original fluorescence','raw');
  var stages=state.stages,stem=String(file(input).getName());stem=stem.substring(0,stem.lastIndexOf('.'));
  function detect(key,selected,grid,norm){
   var a=stages[key];if(a){check(a.artifact);var now=branch(a.labels,grid);if(!eq(now,a.validation))fail(key+' source/settings changed.');if(selected&&canonical(selected)!==canonical(a.labels))fail(key+' import differs from saved run.');IJ.showStatus('NucRec3D: reusing completed detection');return a.labels;}
@@ -54,19 +61,22 @@ function sl3dAnalysisRun(root,input,work,fine,coarse) {
  if(fine)branch(fine,.13);if(coarse)branch(coarse,.26);
  fine=detect('D01',fine,.13,'');var norm=String(file(fine).getParent())+'/SL3D_Nuclear_Detection_Input.tif';
  if(!coarse&&!stages.L01&&!exists(norm))fail('The saved normalized image is missing. Start a new run in an empty output folder.');
+ nrStagePreview(root,norm,'Normalized fluorescence','raw');nrStagePreview(root,fine,'Fine-grid masks','labels');
  coarse=detect('L01',coarse,.26,norm);
+ nrStagePreview(root,coarse,'Coarse-grid masks','labels');
  var urls=java.lang.reflect.Array.newInstance(java.lang.Class.forName('java.net.URL'),4);urls[0]=file(root+'support/sl3d-object.jar').toURI().toURL();urls[1]=file(root+'support/sl3d-v2.jar').toURI().toURL();urls[2]=file(root+'support/sl3d-boundary.jar').toURI().toURL();urls[3]=file(root+'support/sl3d-v261.jar').toURI().toURL();var loader=new java.net.URLClassLoader(urls,IJ.getClassLoader());
  function callRun(name,args){var types=java.lang.reflect.Array.newInstance(java.lang.Class.forName('java.lang.Class'),4),values=java.lang.reflect.Array.newInstance(java.lang.Class.forName('java.lang.Object'),4);for(var i=0;i<4;i++){types[i]=java.lang.Class.forName('java.lang.String');values[i]=new java.lang.String(args[i]);}var previous=S.out,sink=new java.io.PrintStream(new java.io.ByteArrayOutputStream());try{S.setOut(sink);return String(loader.loadClass(name).getMethod('run',types).invoke(null,values));}finally{S.setOut(previous);sink.close();}}
  try {
   var p=stages.proposal;if(p){check(p.artifact);IJ.showStatus('NucRec3D: reusing combined masks');}else{var t=S.nanoTime(),dir=attempt('02_F140Z070');IJ.showStatus('NucRec3D: combining nuclear masks');callRun('sl3dfusion.SL3DMultiscale',[fine,coarse,dir,'1.4,1.0,false,0.7']);p={labels:dir+'/SL3D_Labels.tif',artifact:artifact(dir,['SL3D_Labels.tif','SL3D_Fusion_Review.json','SL3D_Napari_Display.json','COMPLETE.txt']),seconds:(S.nanoTime()-t)/1e9};stages.proposal=p;save();}
   var o=stages.object;if(o){check(o.artifact);IJ.showStatus('NucRec3D: reusing nuclear masks');}else{var t=S.nanoTime(),dir=attempt('03_O100T00');IJ.showStatus('NucRec3D: selecting nuclear masks');var result=callRun('sl3dfusion.SL3DObjectDecision',[fine,p.labels,dir,'1.0,0.0']);write(result+'/SL3D_Settings.txt','Macro_version=2.6.1\nAlgorithm=D01+L01/F140Z070/O100T00\nInput='+input+'\nNucleus_channel=C1\nXY_border_policy=Keep\nZ_border_policy=Keep\nDecision_shell_um=1.0\nMinimum_shell_support_um3=0.5\nDecision_tolerance=0\nProposal_radius_um=1.4\nProposal_Z_margin_um=0.7\nMax_added_fraction_of_anchor=1.0\nRuntime=Fiji_JVM_only\nPython_scope=None\nPipeline_manifest='+statePath+'\n');o={result:result,artifact:artifact(result,['SL3D_Labels.tif','SL3D_Nuclei.csv','SL3D_Napari_Labels.tif','SL3D_Napari_Display.json','SL3D_Object_Review.json','SL3D_Settings.txt','COMPLETE.txt']),seconds:(S.nanoTime()-t)/1e9};stages.object=o;save();}
   var b=stages.boundary;if(b){check(b.artifact);IJ.showStatus('NucRec3D: reusing refined boundaries');}else{var t=S.nanoTime(),dir=attempt('04_Boundary');IJ.showStatus('NucRec3D: refining nuclear boundaries');var result=callRun('sl3dfusion.SL3DBoundary',[input,o.result+'/SL3D_Labels.tif',dir,'fixed']);write(result+'/SL3D_Settings.txt','Macro_version=2.6.1\nAlgorithm=D01+L01/F140Z070/O100T00/ContactRaw\nInput='+input+'\nNucleus_channel=C1\nXY_border_policy=Keep\nZ_border_policy=Keep\nBoundary_intensity_source=original_raw\nBoundary_band_um=1.0\nContact_range_um=1.5\nFree_shape_weight=0.5\nSurface_regularization_um=0.15\nBoundary_smooth_sigma_um=0.2\nFree_shape_evidence_gate=clip(2*relative_signal,0,1)\nDeep_core_keep_um=1.0\nPython_scope=None\nPipeline_manifest='+statePath+'\n');b={result:result,artifact:artifact(result,['SL3D_Labels.tif','SL3D_Nuclei.csv','SL3D_Napari_Labels.tif','SL3D_Napari_Display.json','SL3D_Boundary_Review.json','SL3D_Settings.txt','COMPLETE.txt']),seconds:(S.nanoTime()-t)/1e9};stages.boundary=b;save();}
+  nrStagePreview(root,o.result+'/SL3D_Labels.tif','Selected linked masks','labels');nrStagePreview(root,b.result+'/SL3D_Labels.tif','Refined linked masks','labels');
   var v=stages.v261;
-  if(v){check(v.artifact);IJ.showStatus('NucRec3D: reusing v2.6.1 reconstruction');}
-  else{var t=S.nanoTime(),dir=attempt('05_v261');var low=String(file(coarse).getParent())+'/Raw_Low_SliceLabels.tif';if(!exists(low))fail('Raw low-threshold slice labels are required for v2.6.1.');var result=callRun('sl3dfusion.SL3D261Workflow',[input,b.result+'/SL3D_Labels.tif'+'\t'+low+'\t'+norm,dir,'fixed']);v={result:result,artifact:artifact(result,['SL3D_Labels.tif','SL3D_Nuclei.csv','SL3D_Calibration.json','SL3D_Napari_Display.json','SL3D_Settings.txt','SL3D_Joint_Review.json','COMPLETE.txt']),seconds:(S.nanoTime()-t)/1e9};stages.v261=v;save();}
-  b=v;
+  if(v){check(v.artifact);IJ.showStatus('NucRec3D: reusing 3D reconstruction');}
+  else{var t=S.nanoTime(),dir=attempt('05_v261');var low=String(file(coarse).getParent())+'/Raw_Low_SliceLabels.tif';if(!exists(low))fail('Raw low-threshold slice labels are required for 3D reconstruction.');var result=callRun('sl3dfusion.SL3D261Workflow',[input,b.result+'/SL3D_Labels.tif'+'\t'+low+'\t'+norm,dir,'fixed']);v={result:result,artifact:artifact(result,['SL3D_Labels.tif','SL3D_Nuclei.csv','SL3D_Calibration.json','SL3D_Napari_Display.json','SL3D_Settings.txt','SL3D_Joint_Review.json','COMPLETE.txt']),seconds:(S.nanoTime()-t)/1e9};stages.v261=v;save();}
+  b=v;nrStagePreview(root,v.result+'/SL3D_Labels.tif','Reconciled final masks','labels');
   if(sha(input)!==source.sha256)fail('Raw input changed during processing.');
-  state.complete=true;state.last_run_seconds=(S.nanoTime()-started)/1e9;state.completed_utc=String(java.time.Instant.now());save();write(work+'/COMPLETE.txt','NucRec3D v2.6.1\nResult='+b.result+'\n');S.setProperty('sl3d.pipeline.result',b.result);IJ.showStatus('NucRec3D: exporting results');
+  state.complete=true;state.last_run_seconds=(S.nanoTime()-started)/1e9;state.completed_utc=String(java.time.Instant.now());save();write(work+'/COMPLETE.txt','NucRec3D v2.6.3\nResult='+b.result+'\n');S.setProperty('sl3d.pipeline.result',b.result);IJ.showStatus('NucRec3D: exporting results');
  }catch(e){if(e.javaException)e.javaException.printStackTrace();throw e;}finally{loader.close();}
 }
 

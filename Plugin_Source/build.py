@@ -1,26 +1,14 @@
 #!/usr/bin/env python3
-"""Build against an installed Fiji; Python is a developer build tool only."""
-import argparse, hashlib, json, os, pathlib, shutil, subprocess, zipfile
-p=argparse.ArgumentParser();p.add_argument('--fiji',required=True);p.add_argument('--jdk',help='JDK bin directory (otherwise Fiji bundled JDK)');a=p.parse_args()
-root=pathlib.Path(__file__).resolve().parent; project=root.parents[1]; fiji=pathlib.Path(a.fiji)
-jdk=pathlib.Path(a.jdk) if a.jdk else next(x.parent for x in (fiji/'java').rglob('javac'))
-cp=os.pathsep.join(str(x) for folder in ('jars','plugins') for x in (fiji/folder).rglob('*.jar'))
-build=root/'build';classes=build/'classes';shutil.rmtree(build,ignore_errors=True);classes.mkdir(parents=True)
-resources=root/'src/main/resources';shutil.copytree(resources,classes,dirs_exist_ok=True)
-engine=root.parent
-if not engine.is_dir():engine=project/'SL3D_Releases/v2/SL3D_v2_6_1'
-manifest={}
-for platform in ('Windows','MacPython'):
- src=engine/platform;dest=classes/'engines'/platform;shutil.copytree(src,dest)
- records={str(x.relative_to(dest)):hashlib.sha256(x.read_bytes()).hexdigest() for x in dest.rglob('*') if x.is_file()}
- (dest/'resources.properties').write_text(''.join(name.encode('unicode_escape').decode('ascii')+'='+sha+'\n' for name,sha in records.items()),encoding='ascii')
- manifest[platform]=records
-subprocess.run([str(jdk/'javac'),'--release','8','-proc:none','-encoding','UTF-8','-cp',cp,'-d',str(classes),*[str(x) for x in (root/'src/main/java').rglob('*.java')]],check=True)
-dist=root/'dist';dist.mkdir(exist_ok=True);jar=dist/'NucRec3D_-2.6.1.jar'
-with zipfile.ZipFile(jar,'w',compression=zipfile.ZIP_DEFLATED) as z:
- for file in sorted(classes.rglob('*')):
-  if file.is_file():z.write(file,str(file.relative_to(classes)))
-(root/'ENGINE_BUNDLE_SHA256.json').write_text(json.dumps(manifest,indent=2,ensure_ascii=False)+'\n')
-(dist/'SHA256SUMS.txt').write_text(hashlib.sha256(jar.read_bytes()).hexdigest()+'  '+jar.name+'\n')
-(build/'environment.json').write_text(json.dumps({'fiji':str(fiji),'java':str(jdk/'java'),'javac':str(jdk/'javac'),'classpath':cp},indent=2)+'\n')
-print(jar)
+from pathlib import Path
+import argparse,hashlib,json,subprocess,shutil,zipfile,os
+ap=argparse.ArgumentParser();ap.add_argument('--fiji',required=True);a=ap.parse_args();root=Path(__file__).resolve().parent;package=root.parent;fiji=Path(a.fiji);javac=next((fiji/'java').rglob('javac'));cp=os.pathsep.join(str(j)for folder in ['jars','plugins']for j in(fiji/folder).rglob('*.jar'));build=root/'build';build.mkdir(exist_ok=True);classes=build/'classes';classes.mkdir(exist_ok=True);src=root/'src/main/java/org/sl3d/NucRec3D_Plugin.java';subprocess.run([str(javac),'--release','8','-proc:none','-encoding','UTF-8','-cp',cp,'-d',str(classes),str(src)],check=True)
+export=build/'export';export.mkdir(exist_ok=True);es=build/'ExportBridge.java';es.write_text(src.read_text().replace('package org.sl3d;','package org.nucrec3d.v263;').replace('NucRec3D_Plugin','ExportBridge'));subprocess.run([str(javac),'--release','8','-proc:none','-encoding','UTF-8','-cp',cp,'-d',str(export),str(es)],check=True)
+with zipfile.ZipFile(build/'nucrec3d-export.jar','w',zipfile.ZIP_DEFLATED)as z:
+ for p in export.rglob('*.class'):z.write(p,p.relative_to(export))
+for platform in ['MacPython','Windows']:
+ folder=package/platform;shutil.copy2(build/'nucrec3d-export.jar',folder/'support/nucrec3d-export.jar');hashes={str(p.relative_to(folder)):hashlib.sha256(p.read_bytes()).hexdigest()for p in folder.rglob('*')if p.is_file()and p.name!='FILE_SHA256.json'};(folder/'FILE_SHA256.json').write_text(json.dumps(hashes,indent=2));dest=classes/'engines'/platform;shutil.copytree(folder,dest,dirs_exist_ok=True);hashes={str(p.relative_to(dest)):hashlib.sha256(p.read_bytes()).hexdigest()for p in dest.rglob('*')if p.is_file()and p.name!='resources.properties'};(dest/'resources.properties').write_text(''.join(name.encode('unicode_escape').decode('ascii')+'='+h+'\n'for name,h in hashes.items()),encoding='ascii')
+shutil.copy2(root/'src/main/resources/plugins.config',classes/'plugins.config');dist=package/'Plugin';dist.mkdir(exist_ok=True)
+with zipfile.ZipFile(dist/'NucRec3D_-2.6.3.jar','w',zipfile.ZIP_DEFLATED)as z:
+ for p in classes.rglob('*'):
+  if p.is_file():z.write(p,p.relative_to(classes))
+print(dist/'NucRec3D_-2.6.3.jar')

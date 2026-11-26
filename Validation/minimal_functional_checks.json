@@ -1,0 +1,10 @@
+{
+  "version": "2.6.3",
+  "status": "final",
+  "scope": "One small 16x256x256 input per macro/plugin per OS: 4 fresh inferences total. Macro single automatic calibration; plugin one-image batch manual calibration. Windows plugin QC display/save ON; other jobs OFF.",
+  "Windows_plugin_preview_7_stages_visible_and_saved": true,
+  "same_OS_macro_plugin_masks_measurements_PNGs_identical": true,
+  "same_OS_labels_byte_identical_to_pre_v263_baselines": true,
+  "embedded_resources_and_Java8_bytecode_verified": true,
+  "analysis_method_unchanged": true
+}

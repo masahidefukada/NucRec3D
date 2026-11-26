@@ -1,0 +1,147 @@
+{
+  "changed_classes": 16,
+  "presentation_changes": [
+    {
+      "platform": "Windows",
+      "jar": "sl3d-object.jar",
+      "class": "sl3dfusion/SL3DMultiscale.class",
+      "before": "SL3D experimental multiscale fusion complete\n",
+      "after": "NucRec3D experimental multiscale fusion complete\n"
+    },
+    {
+      "platform": "Windows",
+      "jar": "sl3d-object.jar",
+      "class": "sl3dfusion/SL3DObjectDecision.class",
+      "before": "SL3D per-nucleus decision complete\n",
+      "after": "NucRec3D per-nucleus decision complete\n"
+    },
+    {
+      "platform": "Windows",
+      "jar": "sl3d-boundary.jar",
+      "class": "sl3dfusion/SL3DMultiscale.class",
+      "before": "SL3D experimental multiscale fusion complete\n",
+      "after": "NucRec3D experimental multiscale fusion complete\n"
+    },
+    {
+      "platform": "Windows",
+      "jar": "sl3d-boundary.jar",
+      "class": "sl3dfusion/SL3DObjectDecision.class",
+      "before": "SL3D per-nucleus decision complete\n",
+      "after": "NucRec3D per-nucleus decision complete\n"
+    },
+    {
+      "platform": "Windows",
+      "jar": "sl3d-boundary.jar",
+      "class": "sl3dfusion/SL3DBoundary.class",
+      "before": "SL3D v2.4.0 boundary ",
+      "after": "NucRec3D boundary "
+    },
+    {
+      "platform": "Windows",
+      "jar": "sl3d-boundary.jar",
+      "class": "sl3dfusion/SL3DBoundary.class",
+      "before": "SL3D v2.4.0 boundary complete\n",
+      "after": "NucRec3D boundary complete\n"
+    },
+    {
+      "platform": "Windows",
+      "jar": "sl3d-v261.jar",
+      "class": "sl3dfusion/SL3D261IO.class",
+      "before": "SL3D calibrated labels saved; inference review records required.\n",
+      "after": "NucRec3D calibrated labels saved; inference review records required.\n"
+    },
+    {
+      "platform": "Windows",
+      "jar": "sl3d-v261.jar",
+      "class": "sl3dfusion/SL3D261Workflow.class",
+      "before": "SL3D v2.6.1 full reconstruction, boundary, C65 and T complete\n",
+      "after": "NucRec3D v2.6.2 (engine v2.6.1) full reconstruction, boundary, C65 and T complete\n"
+    },
+    {
+      "platform": "Windows",
+      "jar": "sl3d-v261.jar",
+      "class": "sl3dfusion/SL3DBoundaryReduced.class",
+      "before": "SL3D v2.4.0 boundary ",
+      "after": "NucRec3D boundary "
+    },
+    {
+      "platform": "Windows",
+      "jar": "sl3d-v261.jar",
+      "class": "sl3dfusion/SL3DBoundaryReduced.class",
+      "before": "SL3D v2.4.0 boundary complete\n",
+      "after": "NucRec3D boundary complete\n"
+    },
+    {
+      "platform": "MacPython",
+      "jar": "sl3d-object.jar",
+      "class": "sl3dfusion/SL3DMultiscale.class",
+      "before": "SL3D experimental multiscale fusion complete\n",
+      "after": "NucRec3D experimental multiscale fusion complete\n"
+    },
+    {
+      "platform": "MacPython",
+      "jar": "sl3d-object.jar",
+      "class": "sl3dfusion/SL3DObjectDecision.class",
+      "before": "SL3D per-nucleus decision complete\n",
+      "after": "NucRec3D per-nucleus decision complete\n"
+    },
+    {
+      "platform": "MacPython",
+      "jar": "sl3d-boundary.jar",
+      "class": "sl3dfusion/SL3DMultiscale.class",
+      "before": "SL3D experimental multiscale fusion complete\n",
+      "after": "NucRec3D experimental multiscale fusion complete\n"
+    },
+    {
+      "platform": "MacPython",
+      "jar": "sl3d-boundary.jar",
+      "class": "sl3dfusion/SL3DObjectDecision.class",
+      "before": "SL3D per-nucleus decision complete\n",
+      "after": "NucRec3D per-nucleus decision complete\n"
+    },
+    {
+      "platform": "MacPython",
+      "jar": "sl3d-boundary.jar",
+      "class": "sl3dfusion/SL3DBoundary.class",
+      "before": "SL3D v2.4.0 boundary ",
+      "after": "NucRec3D boundary "
+    },
+    {
+      "platform": "MacPython",
+      "jar": "sl3d-boundary.jar",
+      "class": "sl3dfusion/SL3DBoundary.class",
+      "before": "SL3D v2.4.0 boundary complete\n",
+      "after": "NucRec3D boundary complete\n"
+    },
+    {
+      "platform": "MacPython",
+      "jar": "sl3d-v261.jar",
+      "class": "sl3dfusion/SL3D261IO.class",
+      "before": "SL3D calibrated labels saved; inference review records required.\n",
+      "after": "NucRec3D calibrated labels saved; inference review records required.\n"
+    },
+    {
+      "platform": "MacPython",
+      "jar": "sl3d-v261.jar",
+      "class": "sl3dfusion/SL3D261Workflow.class",
+      "before": "SL3D v2.6.1 full reconstruction, boundary, C65 and T complete\n",
+      "after": "NucRec3D v2.6.2 (engine v2.6.1) full reconstruction, boundary, C65 and T complete\n"
+    },
+    {
+      "platform": "MacPython",
+      "jar": "sl3d-v261.jar",
+      "class": "sl3dfusion/SL3DBoundaryReduced.class",
+      "before": "SL3D v2.4.0 boundary ",
+      "after": "NucRec3D boundary "
+    },
+    {
+      "platform": "MacPython",
+      "jar": "sl3d-v261.jar",
+      "class": "sl3dfusion/SL3DBoundaryReduced.class",
+      "before": "SL3D v2.4.0 boundary complete\n",
+      "after": "NucRec3D boundary complete\n"
+    }
+  ],
+  "class_structures_method_bodies_fields_and_attributes_identical": true,
+  "all_other_archive_entries_identical": true
+}

@@ -1,12 +1,7 @@
-# NucRec3D v2.6.1 Fiji検証用エンジン
-
-このフォルダとsupportを一緒に保持し、v2.6.1のマクロをFijiのPlugins > Macros > Run...から実行してください。入力は核染色1チャンネル・1時点・1シリーズの物理校正付きZスタック。出力先は新しい空フォルダ。既存v2.4の作業フォルダは再利用しないでください。
-
-追加学習なし、画像別切替なし、原画像全体・全Z。v2.4の検出/従来核に、固定したW_G060_H020の3D再構成、元の境界目的関数、C65、T共同対応を加えます。WindowsはFiji内で実行、Macは従来と同じStarDist Python Bridgeを検出時だけ使用。v2.6.1のアルゴリズムを変更していません。
-
-結果はResults/、中間段階は.sl3d/。v2.6.1対応段階はvolume、boundary、joint、C65を追跡できます。移植の数値照合は上位verificationを参照。Windows実機では未検証です。実機で通常実行とTIFF/CSV保存が完了することを確認するまで、配布完成とは扱いません。
-
-標準ラベル保存は直接TIFFエンコーダへ変更し、過去のNative TIFF export failed経路を置換しました。検出器の条件は未変更です。この保存修正のWindows動作は実機で確認が必要です。
-
-## 配布物更新 2026-11-25
-検出中の計測表タイトルとsupport選択画面をNucRec3Dに統一しました。Windows版にはWindows実機で検証したTIFF保存互換性修正を含みます。解析エンジン・モデル設定・従来の出力ファイル名は変更していません。
+# NucRec3D v2.6.3
+single/batchを最初のModeで選びます。ファイル選択後、XYZスケールを確認してください。情報がない場合は入力を求めます。
+途中表示と工程PNGの保存は任意のQC補助で、初期OFFです。解析結果・計測値には影響しません。
+出力先が空欄なら入力の隣。NucRec3D_Single_yyyyMMdd_HHmmまたはNucRec3D_Batch_yyyyMMdd_HHmmに保存します。同じ分の実行は_002等を付けます。
+最終出力はResults内のNucRec3D_ファイル。内部の.workは再開・検証用の従来名を保持します。
+既存画像を保存して閉じ、ROI Managerを保存・クリアしてから実行してください。Batchは指定フォルダ直下のみを処理します。GTを入力フォルダへ混ぜないでください。
+NucRec3D v2.6.3は論文で評価した解析方法・固定設定を使用します。Macは設定済みPython StarDist Bridge、WindowsはFijiのStarDist/CSBDeepを使います。

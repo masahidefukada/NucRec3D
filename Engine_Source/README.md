@@ -1,0 +1,1 @@
+Computational sources for NucRec3D v2.6.3. Historical internal class names and cache identifiers are retained for compatibility. Plugin_Source/build.py builds the current Fiji interface and exporter and packages the supplied computational libraries.
