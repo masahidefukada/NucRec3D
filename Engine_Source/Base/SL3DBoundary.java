@@ -1,6 +1,6 @@
 package sl3dfusion;
 import ij.*;import ij.io.*;import sl3dv2.*;import java.util.*;import java.nio.file.*;
-/** SL3D v2.4.0 image-supported free boundary with deep-core protection. No GT and no external runtime. */
+/** Refine image-supported nuclear boundaries with protected interior seeds. */
 public final class SL3DBoundary {
  static final double SIGMA=.2, BAND=1., CONTACT=1.5, SURFACE=.15;
  static void edt(double[] a,int[] ids,int w,int h,int z,double[] s){

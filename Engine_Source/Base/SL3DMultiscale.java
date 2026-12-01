@@ -2,7 +2,7 @@ package sl3dfusion;
 import ij.*;import ij.io.*;import ij.process.*;import ij.measure.Calibration;
 import sl3dv2.SL3DNativeIO;import sl3dv2.SL3DNativeRepair;
 import java.nio.file.*;import java.util.*;import java.util.regex.*;import java.security.*;
-/** Experimental GT-free, calibrated, bounded support fusion. */
+/** Fuse complementary masks using calibrated spatial support. */
 public final class SL3DMultiscale {
  static String readText(Path p)throws Exception{return new String(Files.readAllBytes(p),java.nio.charset.StandardCharsets.UTF_8);}
  static void writeText(Path p,String s)throws Exception{Files.write(p,s.getBytes(java.nio.charset.StandardCharsets.UTF_8));}

@@ -39,7 +39,7 @@ function sl3dAnalysisRun(root,input,work,fine,coarse) {
  if(!file(work).isDirectory())fail('Select an existing work folder.');
  if(fine)fine=canonical(fine);if(coarse)coarse=canonical(coarse);
  if(Boolean(fine)!==Boolean(coarse))fail('Both detection inputs are required.');
- var bundle=obj(root+'FILE_SHA256.json'),code={};for(var k in bundle){if(k==='README_日本語.md')continue;var h=sha(root+k);if(h!==bundle[k])fail('Package modified: '+k);code[k]=h;}
+ var bundle=obj(root+'FILE_SHA256.json'),code={};for(var k in bundle){var h=sha(root+k);if(h!==bundle[k])fail('Package modified: '+k);code[k]=h;}
  var source=fingerprint(input),statePath=work+'/pipeline.json',state;
  function save(){var tmp=statePath+'.tmp';write(tmp,JSON.stringify(state,null,2)+'\n');Files.move(file(tmp).toPath(),file(statePath).toPath(),java.nio.file.StandardCopyOption.REPLACE_EXISTING);}
  if(exists(statePath)) {state=obj(statePath);if(state.version!=='2.6.1'||!eq(state.source,source)||!eq(state.code,code))fail('Source or package differs from this work folder. Select a new empty work folder.');}

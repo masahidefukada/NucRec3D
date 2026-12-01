@@ -1,4 +1,4 @@
-// NucRec3D Mac unified single-file / batch interface, e04.
+// NucRec3D v2.6.3 single-file and batch processing.
 root=File.getParent(getInfo("macro.filepath"))+File.separator;
 Dialog.create("NucRec3D 2.6.3 - Windows");
 Dialog.addChoice("Mode",newArray("Single file","Batch folder"),"Single file");

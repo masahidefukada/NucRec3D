@@ -1,7 +1,7 @@
 package sl3dfusion;
 import ij.*;import ij.io.*;import ij.process.*;import ij.measure.Calibration;import sl3dv2.*;
 import java.nio.file.*;import java.util.*;
-/** Experimental physical shell contrast per nucleus. Reads no GT. */
+/** Compare fluorescence contrast across each nuclear boundary. */
 public final class SL3DObjectDecision {
  static class Box {int x0,y0,z0,x1,y1,z1;Box(int w,int h,int z){x0=w;y0=h;z0=z;}void add(int x,int y,int z){x0=Math.min(x0,x);y0=Math.min(y0,y);z0=Math.min(z0,z);x1=Math.max(x1,x+1);y1=Math.max(y1,y+1);z1=Math.max(z1,z+1);}}
  static class Features {int id;long anchor,proposal;double inD,outD,inF,outF,scoreD,scoreF,backgroundD,backgroundF,crowdingD,crowdingF;boolean validD,validF;}

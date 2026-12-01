@@ -1,7 +1,7 @@
 {
-  "version": "2.6.3",
-  "status": "final",
-  "release_tag": "v2.6.3",
-  "analysis_method_unchanged": true,
-  "output_equivalence_verified": true
+  "software_version": "2.6.3",
+  "documentation_revision": "English packaging 2026-12-01",
+  "algorithm_changed": false,
+  "public_documentation_language": "English",
+  "validation_records": "Validation/README.md and Validation/minimal_functional_checks.json"
 }

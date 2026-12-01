@@ -3,5 +3,7 @@
   "revision": "20261127-final",
   "platform": "Windows",
   "validation": "segmentation method unchanged; output equivalence verified",
-  "status": "final"
+  "status": "final",
+  "documentation_revision": "2026-12-01 public-content cleanup",
+  "analysis_settings_changed": false
 }

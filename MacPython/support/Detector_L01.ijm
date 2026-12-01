@@ -848,7 +848,7 @@ function nrResizeXY(w,h,interpolation) {
 
 function nrEmbeddedLink() {
  s="";
- s += "/* NR_LINK_V0_6: bounded fork/join repair and candidate linkage, explicit review flags. ES5 for Fiji. */\n";
+ s += "/* Link adjacent-slice detections with bounded fork/join repair. */\n";
  s += "function nrLink(data,opt) {\n";
  s += " var w=data.w,h=data.h,nz=data.nz,wh=w*h,L=data.low,H=data.high;\n";
  s += " var sx=data.sx,sy=data.sy,offset=[0],maxima=[],nodes=[null],z,i,p,id,n;\n";
@@ -985,10 +985,8 @@ function nrEmbeddedLink() {
 
 function nrEmbeddedQuant() {
  s="";
- s += "/* NR_QUANT_V0_5: same tested v0.2 core, single-alpha adapter. */\n";
- s += "/* NR Boundary Engine v0.2. Experimental, shrink-only, ID-preserving.\n";
- s += " * Pure core below is also tested in Node. Fiji adapter uses the same core.\n";
- s += " * Six-face physical geodesic clearance is for seeds, not Euclidean morphology.\n";
+ s += "/* Refine label boundaries while retaining nuclear identities.\n";
+ s += " * Six-face physical geodesic clearance is used for seeds.\n";
  s += " */\n";
  s += "function nrRun(data, opt, alloc, progress) {\n";
  s += "    var w=data.w,h=data.h,nz=data.nz,N=w*h*nz,wh=w*h,L=data.labels,I=data.smooth;\n";

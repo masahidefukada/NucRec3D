@@ -1,8 +1,7 @@
 {
   "version": "2.6.3",
-  "candidate": "C65_T_joint_anchor",
   "reconstruction": {
-    "detector": "unchanged pretrained2D StarDist; saved full coarse-grid low-threshold masks",
+    "detector": "Pretrained 2D StarDist on fine and coarse XY grids; retain coarse-grid low-threshold foreground",
     "axial_completion_radius_um": 0.6,
     "normalized_signal_fraction": 0.25,
     "distance_smooth_um": 0.2,
@@ -10,7 +9,7 @@
     "min_marker_radius_um": 0.8,
     "min_volume_um3": 25,
     "min_max_slice_area_um2": 8,
-    "boundary": "unchanged v240 objective; exact reduced solver"
+    "boundary": "Image-guided 3D boundary refinement"
   },
   "reconciliation": {
     "complete_fraction": 0.65,
@@ -22,16 +21,14 @@
     "split_total_min_fraction": 0.8,
     "z_edge_policy": "none"
   },
-  "T": {
-    "key": "C65_T_joint_anchor",
+  "description": "Calibrated candidate reconstruction and joint reconciliation of slice-linked nuclear instances",
+  "reference_masks_used_during_segmentation": false,
+  "joint_reconciliation": {
     "old_edge_fraction": 0.2,
     "split_old_coverage": 0.8,
     "min_seed_radius_um": 0.5,
     "complete_fraction": 0.65,
-    "base": "C65 adopted v2.6",
     "rule": "Joint whole graph; keep complete/existing proposal counterparts as fixed label anchors; repartition only split old IDs and <=one incomplete non-split partner per candidate; never merge two intact non-split partners",
     "GT_in_inference": false
-  },
-  "reference_release_manifest_sha256": "ce2ffe8fcd853f4a2ce33cd1f63d8530de371950e696dbbf38ce0265a56d9121",
-  "independent_GT_used": false
+  }
 }

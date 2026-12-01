@@ -1,7 +1,0 @@
-# NucRec3D v2.6.3
-single/batchを最初のModeで選びます。ファイル選択後、XYZスケールを確認してください。情報がない場合は入力を求めます。
-途中表示と工程PNGの保存は任意のQC補助で、初期OFFです。解析結果・計測値には影響しません。
-出力先が空欄なら入力の隣。NucRec3D_Single_yyyyMMdd_HHmmまたはNucRec3D_Batch_yyyyMMdd_HHmmに保存します。同じ分の実行は_002等を付けます。
-最終出力はResults内のNucRec3D_ファイル。内部の.workは再開・検証用の従来名を保持します。
-既存画像を保存して閉じ、ROI Managerを保存・クリアしてから実行してください。Batchは指定フォルダ直下のみを処理します。GTを入力フォルダへ混ぜないでください。
-NucRec3D v2.6.3は論文で評価した解析方法・固定設定を使用します。Macは設定済みPython StarDist Bridge、WindowsはFijiのStarDist/CSBDeepを使います。
