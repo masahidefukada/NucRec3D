@@ -6,7 +6,7 @@ Read the manuscript and its single combined Supplementary Data file. The supplem
 
 ## 2. Download and install
 
-Download the platform ZIP from the NucRec3D v2.6.3 release; use the release asset, not just GitHub's automatically generated source archive. Follow `Windows/README.md` or `MacPython/README.md`. The plugin is also available as a standalone JAR, but the Fiji/StarDist dependencies remain required. No Japanese instructions are needed.
+Download the platform ZIP from the NucRec3D v2.6.3 release; use the release asset, not just GitHub's automatically generated source archive. Follow `Windows/README.md` or `MacPython/README.md`. The plugin is also available as a standalone JAR, but the Fiji/StarDist dependencies remain required. For Windows, the three required Fiji update sites are **CSBDeep**, **StarDist** and **TensorFlow**. Complete the TensorFlow/StarDist test in `Windows/README.md` before starting NucRec3D. No Japanese instructions are needed.
 
 ## 3. Run a supplied example
 

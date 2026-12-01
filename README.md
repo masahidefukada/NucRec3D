@@ -16,7 +16,7 @@ The [release page](https://github.com/masahidefukada/NucRec3D/releases/tag/v2.6.
 - **Independent check:** [reviewer guide](REVIEWER_GUIDE.md).
 - **Benchmark data:** download `NucRec3D-E18-quick-test-v1.zip` for an initial full-stack check or `NucRec3D-reference-dataset-v1.zip` for the seven-stack/eleven-reference-region collection from the release assets.
 
-Fiji, StarDist/CSBDeep and a working platform-specific detection backend are prerequisites. They are not bundled as a complete Fiji application.
+Fiji and the detection dependencies are installed separately. On Windows, enable **CSBDeep**, **StarDist** and **TensorFlow** in Fiji's update sites, restart Fiji, and verify StarDist 2D as described in [Windows/README.md](Windows/README.md). The same prerequisites apply to the macro and plugin. On macOS, follow the separate [Python StarDist Bridge setup](MacPython/README.md).
 
 ## Distribution contents
 
