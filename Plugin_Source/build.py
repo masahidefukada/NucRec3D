@@ -8,7 +8,7 @@ with zipfile.ZipFile(build/'nucrec3d-export.jar','w',zipfile.ZIP_DEFLATED)as z:
 for platform in ['MacPython','Windows']:
  folder=package/platform;shutil.copy2(build/'nucrec3d-export.jar',folder/'support/nucrec3d-export.jar');hashes={str(p.relative_to(folder)):hashlib.sha256(p.read_bytes()).hexdigest()for p in folder.rglob('*')if p.is_file()and p.name!='FILE_SHA256.json'};(folder/'FILE_SHA256.json').write_text(json.dumps(hashes,indent=2));dest=classes/'engines'/platform;shutil.copytree(folder,dest,dirs_exist_ok=True);hashes={str(p.relative_to(dest)):hashlib.sha256(p.read_bytes()).hexdigest()for p in dest.rglob('*')if p.is_file()and p.name!='resources.properties'};(dest/'resources.properties').write_text(''.join(name.encode('unicode_escape').decode('ascii')+'='+h+'\n'for name,h in hashes.items()),encoding='ascii')
 shutil.copy2(root/'src/main/resources/plugins.config',classes/'plugins.config');dist=package/'Plugin';dist.mkdir(exist_ok=True)
-with zipfile.ZipFile(dist/'NucRec3D_-2.6.3.jar','w',zipfile.ZIP_DEFLATED)as z:
+with zipfile.ZipFile(dist/'NucRec3D_Fiji_Plugin-2.6.3.jar','w',zipfile.ZIP_DEFLATED)as z:
  for p in classes.rglob('*'):
   if p.is_file():z.write(p,p.relative_to(classes))
-print(dist/'NucRec3D_-2.6.3.jar')
+print(dist/'NucRec3D_Fiji_Plugin-2.6.3.jar')

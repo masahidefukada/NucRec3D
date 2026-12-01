@@ -4,7 +4,7 @@ NucRec3D v2.6.3 provides zero-shot 3D nuclear instance segmentation in Fiji thro
 
 ## Downloads
 
-Download the [Windows package](https://github.com/masahidefukada/NucRec3D/releases/download/v2.6.3/NucRec3D-v2.6.3-Windows.zip), [macOS package](https://github.com/masahidefukada/NucRec3D/releases/download/v2.6.3/NucRec3D-v2.6.3-MacPython.zip), or [standalone plugin JAR](https://github.com/masahidefukada/NucRec3D/releases/download/v2.6.3/NucRec3D_-2.6.3.jar). Fiji and the detection dependencies are installed separately.
+Download the [Windows package](https://github.com/masahidefukada/NucRec3D/releases/download/v2.6.3/NucRec3D-v2.6.3-Windows.zip), [macOS package](https://github.com/masahidefukada/NucRec3D/releases/download/v2.6.3/NucRec3D-v2.6.3-MacPython.zip), or [standalone plugin JAR](https://github.com/masahidefukada/NucRec3D/releases/download/v2.6.3/NucRec3D_Fiji_Plugin-2.6.3.jar). Fiji and the detection dependencies are installed separately.
 
 The [release page](https://github.com/masahidefukada/NucRec3D/releases/tag/v2.6.3) also provides the E18 quick-test, full reference dataset, quantitative evaluation/figure source data and checksum list. Author-owned example data are CC BY 4.0; the release includes the license text. External liver and HepG2 source images are obtained from their original repositories, not redistributed here.
 

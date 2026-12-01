@@ -9,7 +9,7 @@ The `Bridge` folder supplies the existing bridge JAR, Java source and Python wor
 ## Macro and plugin
 
 For the macro choose **Plugins > Macros > Run...** and select `MacPython/NucRec3D_ver2_6_3_Mac.ijm`; keep `support` beside it.
-For the graphical plugin copy `Plugin/NucRec3D_-2.6.3.jar` to `Fiji.app/plugins`, remove older NucRec3D JARs from that directory, restart Fiji, and choose **Plugins > NucRec3D > NucRec3D - 3D Nuclear Quantification**. Install/configure the bridge first for either interface.
+For the graphical plugin copy `Plugin/NucRec3D_Fiji_Plugin-2.6.3.jar` to `Fiji.app/plugins`, remove older NucRec3D JARs from that directory, restart Fiji, and choose **Plugins > NucRec3D > NucRec3D - 3D Nuclear Quantification**. Install/configure the bridge first for either interface.
 
 ## Run an image or batch
 

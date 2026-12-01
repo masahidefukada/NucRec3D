@@ -20,7 +20,7 @@ Choose **Plugins > Macros > Run...** and select `Windows/NucRec3D_ver2_6_3_Windo
 
 ## Graphical plugin
 
-Copy `Plugin/NucRec3D_-2.6.3.jar` to `Fiji.app/plugins`, move any older NucRec3D JAR outside that folder, and restart Fiji. Choose **Plugins > NucRec3D > NucRec3D - 3D Nuclear Quantification**. The macro and plugin use the same processing implementation.
+Copy `Plugin/NucRec3D_Fiji_Plugin-2.6.3.jar` to `Fiji.app/plugins`, move any older NucRec3D JAR outside that folder, and restart Fiji. Choose **Plugins > NucRec3D > NucRec3D - 3D Nuclear Quantification**. The macro and plugin use the same processing implementation.
 
 ## Run an image or batch
 
