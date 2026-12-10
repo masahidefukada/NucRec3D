@@ -14,7 +14,7 @@ The [release page](https://github.com/masahidefukada/NucRec3D/releases/tag/v2.6.
 - **macOS:** [installation and complete user guide](MacPython/README.md), including the Python detection bridge.
 - **Graphical plugin:** [plugin installation](Plugin/README.md).
 - **Independent check:** [reviewer guide](REVIEWER_GUIDE.md).
-- **Benchmark data:** download `NucRec3D-E18-quick-test-v1.zip` for an initial full-stack check or `NucRec3D-reference-dataset-v1.zip` for the seven-stack/eleven-reference-region collection from the release assets.
+- **Benchmark data:** download `NucRec3D-E18-quick-test-v1.zip` for an initial full-stack check or `NucRec3D-reference-dataset-v2.zip` for the seven-stack/eleven-reference-region collection from the release assets.
 
 Fiji and the detection dependencies are installed separately. On Windows, enable **CSBDeep**, **StarDist** and **TensorFlow** in Fiji's update sites, restart Fiji, and verify StarDist 2D as described in [Windows/README.md](Windows/README.md). The same prerequisites apply to the macro and plugin. On macOS, follow the separate [Python StarDist Bridge setup](MacPython/README.md).
 
@@ -33,3 +33,13 @@ Recorded publication reproducibility checks cover 23 image stacks on both OSs wi
 ## Licensing and citation
 
 Original NucRec3D code is MIT licensed; third-party notices remain in each package. Author-owned image/GT data are CC BY 4.0. Public models, external datasets and comparator weights retain their original terms. See `LICENSE`, `CITATION.cff` and dataset notices. The public StarDist model is downloaded from its upstream provider, not relicensed as NucRec3D code.
+
+## Manuscript v31 source data
+
+Use `NucRec3D_evaluation_and_figure_source_data_20261210_v31.zip` for the final figure/table mapping, five-method supplementary curves (including Cellpose-SAM), volume pairs, reconciliation review and runtime data. The main Fig. 1C compares four methods; Supplementary Fig. S4 and Table S2 retain the built-in Cellpose nuclei comparator. `NucRec3D-reference-dataset-v2.zip` updates documentation only; image/GT pixels and scoring coordinates are unchanged. Computational code and NucRec3D v2.6.3 settings are unchanged.
+
+## Evaluated fine-tuned Cellpose comparator
+
+Download [`NucRec3D-Cellpose-cortex-fine-tuned-LN7-v1.zip`](https://github.com/masahidefukada/NucRec3D/releases/download/v2.6.3/NucRec3D-Cellpose-cortex-fine-tuned-LN7-v1.zip). It contains the exact evaluated `Paraffin_LN7_v1_20261104` weight, checksum, training manifest, inference wrapper and fixed preprocessing/cleanup settings. Use Cellpose 3.1.1.2; this comparator is separate from NucRec3D and Cellpose-SAM. The archive preserves upstream Cellpose copyright and BSD-style redistribution terms. See its README and THIRD_PARTY_NOTICES.md.
+
+Archived software and comparator: https://doi.org/10.5281/zenodo.24703792. Benchmark/reference and evaluation data: https://doi.org/10.5281/zenodo.24703899. These are reserved record DOIs; they become publicly resolvable when the Zenodo records are published.

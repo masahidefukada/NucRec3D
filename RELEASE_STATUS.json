@@ -1,7 +1,7 @@
 {
   "software_version": "2.6.3",
-  "documentation_revision": "English packaging 2026-12-01",
+  "documentation_revision": "Final manuscript v31 and comparator release, 2026-12-10",
   "algorithm_changed": false,
-  "public_documentation_language": "English",
-  "validation_records": "Validation/README.md and Validation/minimal_functional_checks.json"
+  "source_packaging_tag": "v2.6.3-package-20261210-v31",
+  "public_documentation_language": "English"
 }
