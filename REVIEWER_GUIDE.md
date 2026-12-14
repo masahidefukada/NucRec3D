@@ -4,7 +4,7 @@
 
 Read the manuscript and its single combined Supplementary Data file. The supplement includes Methods, Figures S1–S6, Tables S1–S5 and the language-model-use note. Current review copies accompany the authors' sharing folder; publication links will be recorded in the manuscript after release.
 
-The final v31 figure mapping is: S1 expanded workflow; S2 reconciliation examples; S3 volume agreement; S4 F1 curves; S5 public liver/HepG2 examples; S6 N2a and cortical renderings. Tables S1–S5 report reconciliation, external evaluation and runtime/platform checks.
+The figure mapping is: S1 expanded workflow; S2 reconciliation examples; S3 volume agreement; S4 F1 curves; S5 public liver/HepG2 examples; S6 N2a and cortical renderings. Tables S1–S5 report reconciliation, external evaluation and runtime/platform checks.
 
 ## 2. Download and install
 
@@ -16,7 +16,7 @@ Unzip `NucRec3D-E18-quick-test-v1.zip`. Use the nuclear-channel OME-TIFF as the 
 
 Run the same image with both the macro and plugin if testing their equivalence. Use the same OS, calibration and processing settings; their final integer labels and measurements should agree. Optional intermediate QC controls change display/saving only.
 
-For quantitative figure reproduction, use `NucRec3D_evaluation_and_figure_source_data_20261210_v31.zip`. The image/GT collection is `NucRec3D-reference-dataset-v2.zip`; its image pixels, labels and calibration manifest are unchanged from v1, while its documentation matches manuscript v31.
+For quantitative figure reproduction, use `NucRec3D_evaluation_and_figure_source_data_20261210_v31.zip`. The image/GT collection is `NucRec3D-reference-dataset-v2.zip`; its image pixels, labels and calibration manifest are unchanged from v1, with updated dataset documentation.
 
 ## 4. Check exported results
 

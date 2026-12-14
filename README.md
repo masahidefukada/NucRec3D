@@ -34,7 +34,7 @@ Recorded publication reproducibility checks cover 23 image stacks on both OSs wi
 
 Original NucRec3D code is MIT licensed; third-party notices remain in each package. Author-owned image/GT data are CC BY 4.0. Public models, external datasets and comparator weights retain their original terms. See `LICENSE`, `CITATION.cff` and dataset notices. The public StarDist model is downloaded from its upstream provider, not relicensed as NucRec3D code.
 
-## Manuscript v31 source data
+## Evaluation and figure source data
 
 Use `NucRec3D_evaluation_and_figure_source_data_20261210_v31.zip` for the final figure/table mapping, five-method supplementary curves (including Cellpose-SAM), volume pairs, reconciliation review and runtime data. The main Fig. 1C compares four methods; Supplementary Fig. S4 and Table S2 retain the built-in Cellpose nuclei comparator. `NucRec3D-reference-dataset-v2.zip` updates documentation only; image/GT pixels and scoring coordinates are unchanged. Computational code and NucRec3D v2.6.3 settings are unchanged.
 
